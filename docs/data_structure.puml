@@ -1,0 +1,150 @@
+@startuml Data Structure - GNSS Analysis
+!theme plain
+title Structure des Données - Analyse GNSS
+
+package "Input Data Formats" {
+  class AndroidGNSSLog {
+    +provider: string
+    +latitude_deg: float
+    +longitude_deg: float
+    +altitude_m: float
+    +accuracy_m: float
+    +unix_time_ms: long
+    +speed_mps: float
+    +bearing_deg: float
+  }
+
+  class NMEAMessage {
+    +message_type: string (GGA, RMC, GSV)
+    +timestamp_ms: long
+    +latitude_deg: float
+    +longitude_deg: float
+    +altitude_m: float
+    +hdop: float
+    +num_sats_used: int
+    +snr_values: array
+  }
+
+  class RINEXObservation {
+    +epoch_time: datetime
+    +satellite_id: string
+    +constellation: string
+    +pseudorange: float
+    +carrier_phase: float
+    +signal_strength: float
+  }
+}
+
+package "Standardized Data Model" {
+  class GNSSMeasurement {
+    +datetime: datetime
+    +latitude_deg: float
+    +longitude_deg: float
+    +altitude_m: float
+    +accuracy_m: float
+    +num_sats_used: int
+    +num_sats_in_view: int
+    +hdop: float
+    +vdop: float
+    +snr_avg: float
+    +env_type: string
+    +remarks: string
+  }
+}
+
+package "Analysis Results" {
+  class SiteStatistics {
+    +site_name: string
+    +num_measurements: int
+    +rms_horizontal_m: float
+    +rms_vertical_m: float
+    +mean_accuracy_m: float
+    +data_quality_score: float
+    +dispersion_95_area_m2: float
+    +semi_major_axis_m: float
+    +semi_minor_axis_m: float
+    +ellipse_angle_deg: float
+  }
+
+  class MultipathAnalysis {
+    +rapid_jumps_detected: boolean
+    +num_position_jumps: int
+    +max_jump_distance_m: float
+    +multipath_severity: string
+    +oscillations_detected: boolean
+    +dominant_periods_seconds: array
+    +oscillation_amplitude_m: float
+    +snr_statistics: SNRStats
+    +environment_analysis: EnvironmentAnalysis
+    +recommendations: array
+  }
+
+  class SNRStats {
+    +snr_mean: float
+    +snr_std: float
+    +snr_variability_index: float
+    +low_snr_percentage: float
+  }
+
+  class TroposphereAnalysis {
+    +altitude_bias_m: float
+    +slow_drift_detected: boolean
+    +zenith_delay_m: float
+    +weather_correlation: float
+  }
+
+  class IonosphereAnalysis {
+    +diurnal_drift_detected: boolean
+    +drift_amplitude_m: float
+    +tec_correlation: float
+    +scintillation_index: float
+  }
+}
+
+package "Output Formats" {
+  class InteractiveMap {
+    +html_file: string
+    +site_markers: array
+    +dispersion_ellipses: array
+    +legend: MapLegend
+  }
+
+  class StatisticalReport {
+    +csv_metrics: string
+    +comparative_analysis: JSON
+    +summary_statistics: Dict
+  }
+
+  class VisualizationFigures {
+    +time_series_plots: array
+    +comparison_charts: array
+    +multipath_analysis_plots: array
+  }
+}
+
+' Relationships
+AndroidGNSSLog --> GNSSMeasurement : converts_to
+NMEAMessage --> GNSSMeasurement : converts_to
+RINEXObservation --> GNSSMeasurement : converts_to
+
+GNSSMeasurement --> SiteStatistics : analyzed_by
+GNSSMeasurement --> MultipathAnalysis : analyzed_by
+GNSSMeasurement --> TroposphereAnalysis : analyzed_by
+GNSSMeasurement --> IonosphereAnalysis : analyzed_by
+
+MultipathAnalysis *-- SNRStats : contains
+SiteStatistics --> InteractiveMap : generates
+SiteStatistics --> StatisticalReport : generates
+MultipathAnalysis --> VisualizationFigures : generates
+
+note right of GNSSMeasurement
+  Format standardisé unifié
+  pour tous types d'entrée
+end note
+
+note right of MultipathAnalysis
+  Analyse complète des
+  effets de multitrajets
+end note
+
+@enduml

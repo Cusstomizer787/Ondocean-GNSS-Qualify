@@ -1,0 +1,23 @@
+=== RAPPORT A-GPS - SITE_20251013_2138 ===
+
+A-GPS détecté: True
+TTFF: 0.0 secondes
+Précision initiale: nan m
+Amélioration précision: 0.0%
+Qualité assistance: basic
+
+Indicateurs A-GPS:
+- fast_ttff
+
+Assistance réseau:
+- Type: basic
+- Éphémérides: True
+- Temps: False
+
+Recommandations:
+- A-GPS détecté et actif - Performance optimale
+- Données d'assistance basiques - Amélioration possible
+- TTFF rapide confirmé - Réseau cellulaire optimal
+- Assistance réseau basic active
+- Assistance limitée - Vérifier paramètres réseau
+- Bénéfice A-GPS limité - Vérifier configuration

@@ -1,0 +1,114 @@
+@startuml Multipath Analysis Sequence
+!theme plain
+title Séquence d'Analyse des Multitrajets GNSS
+
+actor "Pipeline" as pipeline
+participant "MultipathAnalyzer" as analyzer
+participant "StatisticsCalculator" as stats
+participant "DataProcessor" as processor
+participant "RecommendationEngine" as recommender
+
+pipeline -> analyzer : analyze_multipath(df, env_type)
+activate analyzer
+
+analyzer -> analyzer : detect_rapid_variations(df, threshold_sigma=2.0)
+activate analyzer
+note right
+  1. Calcule différences consécutives position
+  2. Convertit lat/lon → mètres
+  3. Détecte sauts > threshold_sigma * std
+  4. Classe sévérité (none/mild/moderate/severe)
+end note
+
+analyzer -> processor : calculate_position_jumps(lat_diff, lon_diff)
+activate processor
+processor -> processor : sqrt(lat_diff² + lon_diff²)
+processor --> analyzer : position_jumps[]
+deactivate processor
+
+analyzer --> analyzer : rapid_variations_results
+deactivate analyzer
+
+analyzer -> analyzer : analyze_periodic_oscillations(df)
+activate analyzer
+note right
+  1. Détrende les données (rolling mean)
+  2. Applique fenêtrage Hann
+  3. FFT pour analyse spectrale
+  4. Détecte pics dans bande 0.01-1 Hz
+end note
+
+analyzer -> processor : apply_fft_analysis(detrended_signal)
+activate processor
+processor -> processor : fft(windowed_signal)
+processor -> processor : find_peaks(power_spectrum)
+processor --> analyzer : spectral_peaks[]
+deactivate processor
+
+analyzer --> analyzer : oscillation_results
+deactivate analyzer
+
+analyzer -> analyzer : compute_snr_statistics(df)
+activate analyzer
+note right
+  Calcule statistiques SNR:
+  - Moyenne, écart-type, min/max
+  - Coefficient de variation
+  - % mesures SNR < 30 dB-Hz
+end note
+analyzer --> analyzer : snr_stats
+deactivate analyzer
+
+analyzer -> analyzer : detect_environment_specific_multipath(df, env_type)
+activate analyzer
+
+alt env_type == "PORT_METAL"
+  analyzer -> analyzer : check_water_reflections()
+  note right : Recherche oscillations 10-60s
+  analyzer -> analyzer : check_metallic_reflections()
+  note right : SNR variability > 0.3
+else env_type == "URBAN_CANYON"
+  analyzer -> analyzer : check_building_reflections()
+  note right : Position jumps > 5% mesures
+else env_type == "CANOPY"
+  analyzer -> analyzer : check_vegetation_attenuation()
+  note right : Low SNR > 30% mesures
+end
+
+analyzer --> analyzer : environment_specific_results
+deactivate analyzer
+
+analyzer -> recommender : generate_multipath_recommendations(all_results)
+activate recommender
+
+recommender -> recommender : analyze_severity_level()
+recommender -> recommender : check_oscillation_patterns()
+recommender -> recommender : evaluate_snr_quality()
+recommender -> recommender : assess_environment_match()
+
+alt severity == "severe"
+  recommender -> recommender : add_recommendation("Avoid environment")
+  recommender -> recommender : add_recommendation("Use external antenna")
+else severity == "moderate"
+  recommender -> recommender : add_recommendation("Longer sessions")
+  recommender -> recommender : add_recommendation("Apply filtering")
+else severity == "mild"
+  recommender -> recommender : add_recommendation("Acceptable conditions")
+end
+
+recommender --> analyzer : recommendations[]
+deactivate recommender
+
+analyzer --> pipeline : complete_multipath_analysis
+deactivate analyzer
+
+note over pipeline
+  Résultats complets incluent:
+  - Détection variations rapides
+  - Analyse oscillations périodiques
+  - Statistiques SNR
+  - Patterns environnementaux
+  - Recommandations pratiques
+end note
+
+@enduml

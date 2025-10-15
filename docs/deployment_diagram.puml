@@ -1,0 +1,109 @@
+@startuml Deployment Diagram - GNSS Analysis System
+!theme plain
+title Diagramme de Déploiement - Système d'Analyse GNSS
+
+node "Smartphone" {
+  component "GNSS Logger App" as logger
+  component "Android GNSS API" as api
+  database "Raw Logs" as raw_logs {
+    artifact "*.txt files" as txt
+    artifact "*.nmea files" as nmea
+    artifact "*.25o files" as rinex
+  }
+}
+
+node "Analysis Workstation" {
+  component "Python Environment" as python {
+    component "pandas" as pandas
+    component "numpy" as numpy
+    component "scipy" as scipy
+    component "folium" as folium
+    component "matplotlib" as matplotlib
+  }
+  
+  package "GNSS Analysis Pipeline" {
+    component "Data Converter" as converter
+    component "Analysis Engine" as engine
+    component "Visualization Generator" as viz
+  }
+  
+  database "Processed Data" as processed {
+    artifact "Standardized CSV" as csv
+    artifact "Site Statistics" as stats
+    artifact "Analysis Results" as results
+  }
+  
+  database "Output Files" as outputs {
+    artifact "Interactive Maps (HTML)" as maps
+    artifact "Statistical Reports (CSV)" as reports
+    artifact "Figures (PNG)" as figures
+    artifact "Comparative Analysis (JSON)" as json
+  }
+}
+
+node "Web Browser" {
+  component "Interactive Map Viewer" as map_viewer
+  component "Report Dashboard" as dashboard
+}
+
+node "Reference Station" {
+  component "IGN Network" as ign
+  database "Reference Data" as ref_data {
+    artifact "Precise Coordinates" as coords
+    artifact "Quality Metrics" as quality
+  }
+}
+
+' Connections
+logger --> raw_logs : generates
+api --> logger : provides data
+
+raw_logs --> converter : input
+converter --> csv : produces
+csv --> engine : processes
+engine --> results : generates
+results --> viz : input
+viz --> outputs : creates
+
+python --> converter : runtime
+python --> engine : runtime
+python --> viz : runtime
+
+outputs --> map_viewer : serves
+outputs --> dashboard : displays
+
+ref_data --> engine : validation
+ign --> ref_data : provides
+
+' Deployment notes
+note right of logger
+  Applications terrain:
+  - GPS Test
+  - GNSS Logger
+  - Smartphone natif
+end note
+
+note right of engine
+  Modules d'analyse:
+  - Multitrajets
+  - Troposphère
+  - Ionosphère
+  - Statistiques
+end note
+
+note right of outputs
+  Livrables campagne:
+  - Cartes interactives
+  - Métriques CSV
+  - Rapports comparatifs
+  - Visualisations
+end note
+
+note right of ign
+  Réseau de référence:
+  - Stations permanentes
+  - Coordonnées précises
+  - Données météo
+end note
+
+@enduml

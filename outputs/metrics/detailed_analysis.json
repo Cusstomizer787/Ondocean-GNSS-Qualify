@@ -1,0 +1,163 @@
+{
+  "REF_OPEN": {
+    "site_name": "REF_OPEN",
+    "troposphere": {
+      "bias_analysis": {
+        "altitude_bias_m": 0.0,
+        "altitude_std_m": 0.22571523745873326,
+        "slow_drift_detected": false,
+        "bias_confidence": 1.0
+      },
+      "altitude_correlation": {
+        "elevation_correlation": 0.44831438657715983,
+        "time_correlation": 0.0,
+        "troposphere_impact_score": 0.14803723022067194,
+        "recommendations": [
+          "HDOP-altitude correlation suggests low-elevation satellite issues",
+          "Apply elevation mask > 15\u00b0 for better accuracy"
+        ]
+      }
+    },
+    "ionosphere": {},
+    "multipath": {
+      "rapid_variations": {
+        "rapid_jumps_detected": false,
+        "num_position_jumps": 0,
+        "num_accuracy_jumps": 0,
+        "max_jump_distance_m": 0.0,
+        "jump_timestamps": [],
+        "multipath_severity": "none"
+      },
+      "periodic_oscillations": {
+        "oscillations_detected": false,
+        "dominant_periods_seconds": [],
+        "oscillation_amplitude_m": 0.0,
+        "spectral_peaks": [],
+        "multipath_frequency_signature": false
+      },
+      "snr_statistics": {
+        "snr_mean": 43.12,
+        "snr_std": 1.7322331191116778,
+        "snr_min": 40.3,
+        "snr_max": 46.2,
+        "snr_range": 5.900000000000006,
+        "snr_variability_index": 0.04017238216863817,
+        "low_snr_percentage": 0.0
+      },
+      "environment_specific": {
+        "environment": "REF_OPEN",
+        "expected_multipath_level": "low",
+        "observed_multipath_level": "low",
+        "environment_match": true,
+        "specific_patterns": []
+      }
+    }
+  },
+  "PORT_METAL": {
+    "site_name": "PORT_METAL",
+    "troposphere": {
+      "bias_analysis": {
+        "altitude_bias_m": 0.0,
+        "altitude_std_m": 0.7170663919933187,
+        "slow_drift_detected": false,
+        "bias_confidence": 1.0
+      },
+      "altitude_correlation": {
+        "elevation_correlation": 0.5734153826138805,
+        "time_correlation": 0.0,
+        "troposphere_impact_score": 0.21504859830376327,
+        "recommendations": [
+          "HDOP-altitude correlation suggests low-elevation satellite issues",
+          "Apply elevation mask > 15\u00b0 for better accuracy"
+        ]
+      }
+    },
+    "ionosphere": {},
+    "multipath": {
+      "rapid_variations": {
+        "rapid_jumps_detected": false,
+        "num_position_jumps": 0,
+        "num_accuracy_jumps": 0,
+        "max_jump_distance_m": 0.0,
+        "jump_timestamps": [],
+        "multipath_severity": "none"
+      },
+      "periodic_oscillations": {
+        "oscillations_detected": false,
+        "dominant_periods_seconds": [],
+        "oscillation_amplitude_m": 0.0,
+        "spectral_peaks": [],
+        "multipath_frequency_signature": false
+      },
+      "snr_statistics": {
+        "snr_mean": 32.699999999999996,
+        "snr_std": 2.954390132096907,
+        "snr_min": 26.3,
+        "snr_max": 36.7,
+        "snr_range": 10.400000000000002,
+        "snr_variability_index": 0.09034832208247423,
+        "low_snr_percentage": 20.0
+      },
+      "environment_specific": {
+        "environment": "PORT_METAL",
+        "expected_multipath_level": "high",
+        "observed_multipath_level": "low",
+        "environment_match": false,
+        "specific_patterns": []
+      }
+    }
+  },
+  "URBAN_CANYON": {
+    "site_name": "URBAN_CANYON",
+    "troposphere": {
+      "bias_analysis": {
+        "altitude_bias_m": 0.0,
+        "altitude_std_m": 0.5334558682765546,
+        "slow_drift_detected": false,
+        "bias_confidence": 1.0
+      },
+      "altitude_correlation": {
+        "elevation_correlation": 0.0,
+        "time_correlation": 0.0,
+        "troposphere_impact_score": 0.0,
+        "recommendations": [
+          "Insufficient data for tropospheric analysis"
+        ]
+      }
+    },
+    "ionosphere": {},
+    "multipath": {
+      "rapid_variations": {
+        "rapid_jumps_detected": false,
+        "num_position_jumps": 0,
+        "num_accuracy_jumps": 0,
+        "max_jump_distance_m": 0.0,
+        "jump_timestamps": [],
+        "multipath_severity": "none"
+      },
+      "periodic_oscillations": {
+        "oscillations_detected": false,
+        "dominant_periods_seconds": [],
+        "oscillation_amplitude_m": 0.0,
+        "spectral_peaks": [],
+        "multipath_frequency_signature": false
+      },
+      "snr_statistics": {
+        "snr_mean": 26.922222222222224,
+        "snr_std": 2.1993463081121476,
+        "snr_min": 22.3,
+        "snr_max": 30.1,
+        "snr_range": 7.800000000000001,
+        "snr_variability_index": 0.08169259914572566,
+        "low_snr_percentage": 94.44444444444444
+      },
+      "environment_specific": {
+        "environment": "URBAN_CANYON",
+        "expected_multipath_level": "high",
+        "observed_multipath_level": "low",
+        "environment_match": false,
+        "specific_patterns": []
+      }
+    }
+  }
+}

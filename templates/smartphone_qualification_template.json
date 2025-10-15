@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "generation_date": "{generation_date}",
+    "test_date": "{test_date}",
+    "duration_minutes": "{duration_minutes}",
+    "points_analyzed": "{points_analyzed}",
+    "report_version": "1.0",
+    "generator": "OnDocean GNSS Qualify"
+  },
+  "positioning_performance": {
+    "rms_horizontal_m": "{rms_horizontal}",
+    "rms_vertical_m": "{rms_vertical}",
+    "cep_50_m": "{cep_50}",
+    "cep_95_m": "{cep_95}",
+    "max_error_m": "{max_error}",
+    "significant_figures_justification": "3 digits for RMS (GPS civilian precision ~1-5m, 1mm resolution allows fine evaluation)"
+  },
+  "temporal_performance": {
+    "ttff_mean_s": "{ttff_mean}",
+    "ttff_median_s": "{ttff_median}",
+    "ttff_max_s": "{ttff_max}",
+    "availability_percent": "{availability}",
+    "continuity_percent": "{continuity}",
+    "gaps_count": "{gaps_count}",
+    "significant_figures_justification": "1 decimal for TTFF (typical variation ±0.5s), 1 decimal for percentages (0.1% practical resolution)"
+  },
+  "signal_quality": {
+    "snr_mean_dbhz": "{snr_mean}",
+    "snr_std_dbhz": "{snr_std}",
+    "snr_min_dbhz": "{snr_min}",
+    "snr_max_dbhz": "{snr_max}",
+    "hdop_mean": "{hdop_mean}",
+    "hdop_std": "{hdop_std}",
+    "hdop_max": "{hdop_max}",
+    "satellites_used_mean": "{satellites_used}",
+    "satellites_used_std": "{satellites_std}",
+    "significant_figures_justification": "1 decimal for SNR (±1 dB-Hz variation), 2 decimals for HDOP (critical thresholds at 0.1 precision)"
+  },
+  "environment_classification": {
+    "type": "{env_type}",
+    "confidence_percent": "{env_confidence}",
+    "method": "{env_method}",
+    "alternatives": "{env_alternatives}"
+  },
+  "qualification": {
+    "score": "{score}",
+    "level": "{level}",
+    "component_scores": {
+      "precision": "{precision_score}",
+      "temporal": "{temporal_score}",
+      "signal": "{signal_score}",
+      "availability": "{availability_score}"
+    },
+    "thresholds": {
+      "excellent": {
+        "rms_horizontal_m": 1.0,
+        "ttff_s": 5.0,
+        "snr_dbhz": 40.0,
+        "availability_percent": 99.0
+      },
+      "good": {
+        "rms_horizontal_m": 3.0,
+        "ttff_s": 15.0,
+        "snr_dbhz": 35.0,
+        "availability_percent": 95.0
+      },
+      "acceptable": {
+        "rms_horizontal_m": 5.0,
+        "ttff_s": 30.0,
+        "snr_dbhz": 30.0,
+        "availability_percent": 90.0
+      }
+    }
+  },
+  "data_validation": {
+    "valid": "{data_valid}",
+    "warnings": "{warnings}",
+    "errors": "{errors}",
+    "recommendations": "{recommendations}"
+  },
+  "technical_justification": {
+    "significant_figures": {
+      "rms_precision": "3 significant figures allow sub-metric discrimination for modern smartphones",
+      "temporal_precision": "1 decimal sufficient for typical TTFF variations",
+      "signal_precision": "1 decimal adequate for SNR discrimination, 2 decimals for HDOP critical thresholds",
+      "percentage_precision": "0.1% practical resolution for availability metrics"
+    },
+    "qualification_standards": {
+      "reference": "GPS SPS Performance Standard, Galileo OS SDD",
+      "smartphone_adaptations": "Thresholds adapted for smartphone GNSS capabilities vs dedicated receivers"
+    }
+  }
+}

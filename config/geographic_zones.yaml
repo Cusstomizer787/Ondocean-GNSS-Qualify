@@ -1,0 +1,172 @@
+# Configuration des zones géographiques pour classification automatique
+# Copyright (c) 2025 OnDocean GNSS Qualify Project
+
+geographic_zones:
+  # Région de Saclay (zone principale de test)
+  saclay_region:
+    name: "Région Saclay"
+    bounds:
+      lat_min: 48.70
+      lat_max: 48.73
+      lon_min: 2.20
+      lon_max: 2.28
+    zones:
+      - name: "REF_OPEN"
+        description: "Zone dégagée de référence - Campus ENSTA"
+        lat: 48.711042
+        lon: 2.219278
+        radius_km: 0.1
+        confidence: 0.95
+        
+      - name: "PORT_METAL"
+        description: "Structures métalliques - Gare Massy-Palaiseau"
+        lat_min: 48.72
+        lat_max: 48.73
+        lon_min: 2.26
+        lon_max: 2.28
+        confidence: 0.85
+        
+      - name: "URBAN_MED"
+        description: "Zone urbaine modérée - Centre Palaiseau"
+        lat_min: 48.70
+        lat_max: 48.72
+        lon_min: 2.20
+        lon_max: 2.25
+        confidence: 0.80
+        
+      - name: "CANOPY"
+        description: "Sous végétation - Forêts de Verrières"
+        lat_min: 48.705
+        lat_max: 48.715
+        lon_min: 2.245
+        lon_max: 2.255
+        confidence: 0.75
+    
+    default_type: "PLATEAU_DRY"
+    default_confidence: 0.60
+
+  # Région parisienne étendue
+  paris_region:
+    name: "Région Parisienne"
+    bounds:
+      lat_min: 48.80
+      lat_max: 48.90
+      lon_min: 2.25
+      lon_max: 2.40
+    zones:
+      - name: "URBAN_CANYON"
+        description: "Centre de Paris - Zones denses"
+        lat_min: 48.85
+        lat_max: 48.87
+        lon_min: 2.30
+        lon_max: 2.35
+        confidence: 0.80
+        
+      - name: "URBAN_MED"
+        description: "Banlieue parisienne"
+        lat_min: 48.80
+        lat_max: 48.90
+        lon_min: 2.25
+        lon_max: 2.40
+        confidence: 0.70
+    
+    default_type: "URBAN_MED"
+    default_confidence: 0.65
+
+  # Région Seine-et-Marne (Melun, Fontainebleau)
+  seine_et_marne_region:
+    name: "Seine-et-Marne"
+    bounds:
+      lat_min: 48.45
+      lat_max: 48.55
+      lon_min: 2.65
+      lon_max: 2.75
+    zones:
+      - name: "URBAN_MED"
+        description: "Centre-ville Melun"
+        lat_min: 48.470
+        lat_max: 48.475
+        lon_min: 2.695
+        lon_max: 2.700
+        confidence: 0.75
+        
+      - name: "CANOPY"
+        description: "Forêt de Fontainebleau"
+        lat_min: 48.45
+        lat_max: 48.50
+        lon_min: 2.68
+        lon_max: 2.73
+        confidence: 0.80
+    
+    default_type: "PLATEAU_DRY"
+    default_confidence: 0.55
+
+  # Zones côtières (ports, marines)
+  coastal_zones:
+    name: "Zones Côtières"
+    zones:
+      - name: "PORT_METAL"
+        description: "Port du Havre"
+        lat_min: 49.48
+        lat_max: 49.50
+        lon_min: 0.10
+        lon_max: 0.15
+        confidence: 0.85
+        
+      - name: "PORT_METAL"
+        description: "Port de Marseille"
+        lat_min: 43.30
+        lat_max: 43.32
+        lon_min: 5.35
+        lon_max: 5.37
+        confidence: 0.85
+
+# Configuration de classification par défaut
+default_classification:
+  # Méthode de secours si aucune zone géographique ne correspond
+  fallback_method: "gnss_signatures"
+  
+  # Seuils pour classification automatique basée sur densité urbaine
+  urban_classification:
+    rural_threshold_population: 1000
+    urban_med_threshold_population: 50000
+    urban_canyon_threshold_population: 200000
+  
+  # Classification basée sur altitude
+  altitude_classification:
+    plateau_min_altitude_m: 100
+    mountain_min_altitude_m: 500
+  
+  # Zones par défaut selon contexte
+  context_defaults:
+    airport: "REF_OPEN"
+    harbor: "PORT_METAL"
+    forest: "CANOPY"
+    city_center: "URBAN_CANYON"
+    suburb: "URBAN_MED"
+    countryside: "PLATEAU_DRY"
+
+# Paramètres de validation géographique
+validation:
+  # Distance maximale pour considérer une position comme stable
+  max_position_drift_km: 0.5
+  
+  # Nombre minimum de points pour classification fiable
+  min_points_for_classification: 10
+  
+  # Durée minimale de mesure pour classification fiable
+  min_duration_minutes: 5
+
+# Extensions futures
+extensions:
+  # Support pour bases de données géographiques externes
+  external_databases:
+    enabled: false
+    osm_integration: false
+    google_places_api: false
+  
+  # Machine Learning
+  ml_classification:
+    enabled: false
+    model_path: "models/environment_classifier.pkl"
+    feature_importance_threshold: 0.1

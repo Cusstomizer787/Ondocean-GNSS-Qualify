@@ -1,0 +1,78 @@
+@startuml Architecture Overview - GNSS Campaign Analysis
+!theme plain
+title Architecture Generale - Analyse Campagne GNSS
+
+package "Data Input" {
+  [Raw GNSS Files] as raw
+  [Android Logs (.txt)] as android
+  [NMEA Files (.nmea)] as nmea
+  [RINEX Files (.25o)] as rinex
+  [CSV Data] as csv
+}
+
+package "Data Processing" {
+  [convert_gnss_logs.py] as converter
+  [data_loader.py] as loader
+}
+
+package "Analysis Modules" {
+  [statistics_calculator.py] as stats
+  [multipath_analyzer.py] as multipath
+  [troposphere_analyzer.py] as tropo
+  [ionosphere_analyzer.py] as iono
+}
+
+package "Visualization" {
+  [map_generator.py] as maps
+  [Figures Generator] as figures
+}
+
+package "Main Pipeline" {
+  [ingest_and_analyze.py] as main
+  [compare_with_reference.py] as compare
+}
+
+package "Outputs" {
+  [Interactive Maps] as html_maps
+  [Statistical Reports] as reports
+  [CSV Metrics] as metrics
+  [Comparative Analysis] as comp_analysis
+}
+
+' Data flow
+raw --> converter
+android --> converter
+nmea --> converter
+rinex --> converter
+converter --> csv
+
+csv --> loader
+loader --> main
+
+main --> stats
+main --> multipath
+main --> tropo
+main --> iono
+
+stats --> maps
+multipath --> maps
+tropo --> figures
+iono --> figures
+
+main --> html_maps
+main --> reports
+main --> metrics
+
+compare --> comp_analysis
+
+note right of main
+  Pipeline principal orchestrant
+  toutes les analyses
+end note
+
+note right of converter
+  Convertit tous formats
+  vers CSV standardisé
+end note
+
+@enduml

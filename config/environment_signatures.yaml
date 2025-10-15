@@ -1,0 +1,329 @@
+# Signatures GNSS attendues par type d'environnement
+# Copyright (c) 2025 OnDocean GNSS Qualify Project
+
+# Règles expertes pour classification évidente
+expert_rules:
+  ref_open_obvious:
+    snr_min: 40.0
+    hdop_max: 2.0
+    multipath_max: 0.2
+    accuracy_max: 5.0
+    confidence: 0.95
+  
+  canopy_obvious:
+    snr_max: 25.0
+    signal_blockage_min: 0.6
+    low_snr_percentage_min: 60.0
+    confidence: 0.90
+  
+  plateau_obvious:
+    altitude_min: 180.0
+    snr_min: 35.0
+    hdop_max: 2.5
+    accuracy_max: 6.0
+    confidence: 0.85
+  
+  urban_canyon_obvious:
+    multipath_min: 0.8
+    position_jumps_min: 15.0
+    accuracy_min: 12.0
+    hdop_min: 5.0
+    confidence: 0.85
+  
+  port_metal_exclusions:
+    no_metal_structures_radius: 500
+    oscillation_regularity_min: 0.7
+    confidence_penalty: 0.5
+
+environment_signatures:
+  
+  # Zone dégagée de référence
+  REF_OPEN:
+    description: "Zone ouverte avec ciel dégagé - conditions optimales"
+    expected_characteristics:
+      multipath:
+        severity_max: 0.3
+        position_jumps_max_percent: 2
+        oscillations_expected: false
+        water_reflection_expected: false
+        metallic_reflection_expected: false
+      snr:
+        min_avg_snr: 35
+        max_variability_index: 0.2
+        max_low_snr_percentage: 10
+        attenuation_expected: false
+      accuracy:
+        max_mean_error_m: 5
+        max_std_error_m: 3
+        min_high_accuracy_percentage: 70
+        min_accuracy_stability: 0.8
+      agps:
+        expected: false
+        urban_signature_expected: false
+      temporal:
+        min_satellite_count: 8
+        min_satellite_stability: 0.8
+    
+    confidence_weights:
+      multipath: 0.4
+      snr: 0.3
+      accuracy: 0.3
+    
+    validation_thresholds:
+      min_confidence: 0.75
+      critical_features: ["multipath.severity_max", "snr.min_avg_snr"]
+
+  # Structures métalliques et surfaces réfléchissantes
+  PORT_METAL:
+    description: "Environnement avec structures métalliques et surfaces d'eau"
+    expected_characteristics:
+      multipath:
+        severity_min: 0.5
+        severity_max: 0.9
+        oscillations_expected: true
+        water_reflection_expected: true
+        metallic_reflection_expected: true
+        min_position_jumps_percent: 3
+      snr:
+        min_variability_index: 0.3
+        max_variability_index: 0.7
+        max_avg_snr: 45
+      accuracy:
+        max_mean_error_m: 12
+        min_mean_error_m: 6
+        max_high_accuracy_percentage: 50
+      oscillations:
+        expected_periods_seconds: [10, 60]
+        min_amplitude: 0.5
+      agps:
+        expected: null  # Peut être présent ou non
+    
+    confidence_weights:
+      multipath: 0.4
+      oscillations: 0.3
+      snr: 0.2
+      metallic_signature: 0.1
+    
+    validation_thresholds:
+      min_confidence: 0.70
+      critical_features: ["multipath.oscillations_expected", "multipath.water_reflection_expected"]
+
+  # Environnement urbain dense (canyon urbain)
+  URBAN_CANYON:
+    description: "Zone urbaine dense avec effet canyon"
+    expected_characteristics:
+      multipath:
+        severity_min: 0.7
+        min_position_jumps_percent: 5
+        oscillations_expected: false
+        building_reflection_expected: true
+      snr:
+        max_avg_snr: 40
+        min_variability_index: 0.2
+        min_low_snr_percentage: 20
+      accuracy:
+        min_mean_error_m: 8
+        max_mean_error_m: 20
+        max_high_accuracy_percentage: 30
+        max_accuracy_stability: 0.6
+      agps:
+        expected: true
+        urban_signature_expected: true
+        min_ttff_improvement: true
+      temporal:
+        max_satellite_count: 12
+        min_satellite_stability: 0.5
+    
+    confidence_weights:
+      multipath: 0.5
+      accuracy: 0.3
+      agps: 0.2
+    
+    validation_thresholds:
+      min_confidence: 0.65
+      critical_features: ["multipath.severity_min", "agps.expected"]
+
+  # Environnement urbain modéré
+  URBAN_MED:
+    description: "Zone urbaine modérée avec espaces ouverts"
+    expected_characteristics:
+      multipath:
+        severity_min: 0.3
+        severity_max: 0.7
+        max_position_jumps_percent: 8
+        oscillations_expected: false
+      snr:
+        min_avg_snr: 30
+        max_avg_snr: 45
+        max_variability_index: 0.4
+        max_low_snr_percentage: 25
+      accuracy:
+        min_mean_error_m: 4
+        max_mean_error_m: 10
+        min_high_accuracy_percentage: 40
+        min_accuracy_stability: 0.6
+      agps:
+        expected: true
+        urban_signature_expected: true
+      temporal:
+        min_satellite_count: 6
+        min_satellite_stability: 0.7
+    
+    confidence_weights:
+      multipath: 0.3
+      accuracy: 0.3
+      agps: 0.25
+      snr: 0.15
+    
+    validation_thresholds:
+      min_confidence: 0.60
+      critical_features: ["agps.expected", "multipath.severity_max"]
+
+  # Sous couverture végétale
+  CANOPY:
+    description: "Environnement sous végétation dense"
+    expected_characteristics:
+      multipath:
+        severity_min: 0.4
+        severity_max: 0.8
+        oscillations_expected: false
+        vegetation_scattering_expected: true
+      snr:
+        max_avg_snr: 35
+        min_low_snr_percentage: 30
+        attenuation_expected: true
+        min_variability_index: 0.2
+      accuracy:
+        max_mean_error_m: 8
+        min_mean_error_m: 5
+        max_high_accuracy_percentage: 40
+        max_accuracy_stability: 0.7
+      agps:
+        expected: false
+        urban_signature_expected: false
+      temporal:
+        max_satellite_count: 10
+        min_satellite_stability: 0.6
+        signal_interruptions_expected: true
+    
+    confidence_weights:
+      snr: 0.5
+      multipath: 0.3
+      accuracy: 0.2
+    
+    validation_thresholds:
+      min_confidence: 0.65
+      critical_features: ["snr.attenuation_expected", "snr.min_low_snr_percentage"]
+
+  # Plateau sec / altitude
+  PLATEAU_DRY:
+    description: "Zone de plateau ou d'altitude avec air sec"
+    expected_characteristics:
+      multipath:
+        severity_max: 0.4
+        max_position_jumps_percent: 3
+        oscillations_expected: false
+      snr:
+        min_avg_snr: 30
+        max_variability_index: 0.3
+        max_low_snr_percentage: 15
+        attenuation_expected: false
+      accuracy:
+        max_mean_error_m: 6
+        min_high_accuracy_percentage: 60
+        min_accuracy_stability: 0.7
+      agps:
+        expected: false
+        urban_signature_expected: false
+      temporal:
+        min_satellite_count: 7
+        min_satellite_stability: 0.8
+      atmospheric:
+        tropospheric_bias_expected: true
+        ionospheric_effects_moderate: true
+    
+    confidence_weights:
+      multipath: 0.3
+      accuracy: 0.4
+      snr: 0.3
+    
+    validation_thresholds:
+      min_confidence: 0.70
+      critical_features: ["accuracy.max_mean_error_m", "multipath.severity_max"]
+
+# Configuration globale de validation
+validation_config:
+  
+  # Seuils généraux
+  global_thresholds:
+    min_data_points: 10
+    min_duration_minutes: 5
+    min_overall_confidence: 0.60
+  
+  # Poids pour classification hybride
+  classification_weights:
+    geographic_match: 0.4
+    gnss_signatures: 0.6
+  
+  # Tolérances pour validation croisée
+  cross_validation:
+    max_confidence_difference: 0.3
+    compatible_environment_groups:
+      - ["REF_OPEN", "PLATEAU_DRY"]
+      - ["URBAN_MED", "URBAN_CANYON"]
+      - ["PORT_METAL"]  # Unique
+      - ["CANOPY"]      # Unique
+  
+  # Gestion des cas limites
+  edge_cases:
+    insufficient_data:
+      fallback_type: "UNKNOWN"
+      min_confidence: 0.0
+    
+    conflicting_signatures:
+      resolution_method: "highest_confidence"
+      flag_for_manual_review: true
+    
+    new_environment_detection:
+      confidence_threshold: 0.3  # Si aucun type > 0.3, nouveau type possible
+      flag_for_analysis: true
+
+# Métriques de performance
+performance_metrics:
+  
+  # Objectifs de qualité
+  quality_targets:
+    classification_accuracy: 0.85
+    false_positive_rate: 0.10
+    false_negative_rate: 0.15
+    average_confidence: 0.75
+  
+  # Métriques de suivi
+  tracking_metrics:
+    - "classification_accuracy_by_type"
+    - "confidence_distribution"
+    - "geographic_vs_gnss_agreement"
+    - "manual_review_rate"
+    - "reclassification_rate"
+
+# Extensions et personnalisations
+customization:
+  
+  # Environnements personnalisés
+  custom_environments:
+    enabled: true
+    max_custom_types: 5
+    
+  # Adaptation régionale
+  regional_adaptation:
+    enabled: true
+    learning_rate: 0.1
+    adaptation_threshold: 100  # Nombre d'échantillons pour adaptation
+  
+  # Intégration externe
+  external_validation:
+    enabled: false
+    apis:
+      - "openstreetmap"
+      - "google_places"
+    confidence_boost: 0.1

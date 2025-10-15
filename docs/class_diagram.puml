@@ -1,0 +1,121 @@
+@startuml Class Diagram - GNSS Analysis Modules
+!theme plain
+title Diagramme de Classes - Modules d'Analyse GNSS
+
+package "Data Processing" {
+  class DataLoader {
+    +load_raw_data(file_path: str): DataFrame
+    +normalize_columns(df: DataFrame): DataFrame
+    +validate_data(df: DataFrame): Dict
+    +filter_quality_data(df: DataFrame): DataFrame
+    +load_all_sites(base_path: str): Dict
+    -_detect_smartphone_type(df: DataFrame): str
+    -_apply_quality_filters(df: DataFrame): DataFrame
+  }
+
+  class GNSSConverter {
+    +parse_android_gnss_log(file_path: str): DataFrame
+    +parse_nmea_log(file_path: str): DataFrame
+    +parse_rinex_log(file_path: str): DataFrame
+    +convert_nmea_coord(coord: str, direction: str): float
+    +determine_environment_type(lat: float, lon: float): str
+    +convert_gnss_logs_to_csv(input_dir: str, output_dir: str): Dict
+  }
+}
+
+package "Analysis Engines" {
+  class StatisticsCalculator {
+    +compute_site_statistics(df: DataFrame, site_name: str): Dict
+    +compute_comparative_statistics(site_data: Dict): Dict
+    +calculate_rms_errors(df: DataFrame): Dict
+    +compute_dispersion_ellipse(df: DataFrame): Dict
+    +export_statistics_csv(stats: Dict, output_path: str): void
+    -_calculate_confidence_ellipse(lat: array, lon: array): Dict
+  }
+
+  class MultipathAnalyzer {
+    +detect_rapid_variations(df: DataFrame, threshold_sigma: float): Dict
+    +analyze_periodic_oscillations(df: DataFrame): Dict
+    +compute_snr_statistics(df: DataFrame): Dict
+    +detect_environment_specific_multipath(df: DataFrame, env_type: str): Dict
+    +generate_multipath_recommendations(analysis_results: Dict): List[str]
+    -_apply_fft_analysis(signal: array): Dict
+  }
+
+  class TroposphereAnalyzer {
+    +detect_troposphere_bias(df: DataFrame): Dict
+    +analyze_altitude_correlation(df: DataFrame): Dict
+    +compute_zenith_delay(df: DataFrame): Dict
+    +detect_weather_correlation(df: DataFrame): Dict
+    -_model_tropospheric_delay(elevation: array, humidity: float): array
+  }
+
+  class IonosphereAnalyzer {
+    +detect_diurnal_drift(df: DataFrame): Dict
+    +compute_tec_correlation(df: DataFrame): Dict
+    +analyze_scintillation_patterns(df: DataFrame): Dict
+    +detect_storm_effects(df: DataFrame): Dict
+    -_model_ionospheric_delay(time: array, lat: float): array
+  }
+}
+
+package "Visualization" {
+  class MapGenerator {
+    +create_comprehensive_map(site_data: Dict, output_path: str): str
+    +add_site_markers(map_obj: folium.Map, site_data: Dict): void
+    +add_dispersion_ellipses(map_obj: folium.Map, ellipse_data: Dict): void
+    +generate_ellipse_points(center_lat: float, center_lon: float, semi_major: float, semi_minor: float, angle: float): List
+    -_calculate_map_bounds(site_data: Dict): Tuple
+  }
+
+  class FigureGenerator {
+    +generate_site_comparison_plots(site_data: Dict): void
+    +create_time_series_plots(df: DataFrame): void
+    +generate_multipath_analysis_plots(analysis_results: Dict): void
+    +create_statistical_summary_plots(stats: Dict): void
+  }
+}
+
+package "Main Pipeline" {
+  class AnalysisPipeline {
+    +main_analysis_pipeline(base_path: str): void
+    +analyze_single_site(site_name: str, df: DataFrame): Dict
+    +generate_comprehensive_report(results: Dict): void
+    +export_all_outputs(results: Dict, output_path: str): void
+    -_setup_output_directories(base_path: str): void
+  }
+
+  class ReferenceComparator {
+    +compare_with_reference_data(site_data: Dict, reference_path: str): Dict
+    +compute_accuracy_metrics(measured: DataFrame, reference: DataFrame): Dict
+    +generate_comparison_report(comparison_results: Dict): str
+    -_align_timestamps(df1: DataFrame, df2: DataFrame): Tuple
+  }
+}
+
+' Relationships
+DataLoader --> GNSSConverter : uses
+AnalysisPipeline --> DataLoader : uses
+AnalysisPipeline --> StatisticsCalculator : uses
+AnalysisPipeline --> MultipathAnalyzer : uses
+AnalysisPipeline --> TroposphereAnalyzer : uses
+AnalysisPipeline --> IonosphereAnalyzer : uses
+AnalysisPipeline --> MapGenerator : uses
+AnalysisPipeline --> FigureGenerator : uses
+ReferenceComparator --> StatisticsCalculator : uses
+
+note top of MultipathAnalyzer
+  Détecte les effets de multitrajets:
+  - Variations rapides
+  - Oscillations périodiques
+  - Patterns environnementaux
+end note
+
+note top of StatisticsCalculator
+  Calcule métriques de précision:
+  - RMS horizontal/vertical
+  - Ellipses de dispersion
+  - Scores de qualité
+end note
+
+@enduml

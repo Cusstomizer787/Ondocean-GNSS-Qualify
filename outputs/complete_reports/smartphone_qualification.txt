@@ -1,0 +1,25 @@
+=== RAPPORT DE QUALIFICATION GNSS SMARTPHONE ===
+
+Date génération: 2025-10-15 23:12:54
+Date test: N/A
+Durée test: 0.3 minutes
+Points analysés: 20
+
+=== PERFORMANCE POSITIONNELLE ===
+RMS Horizontal: 0.359 m
+RMS Vertical: 0.220 m
+
+=== PERFORMANCE TEMPORELLE ===
+TTFF Moyen: 2.0 s
+Disponibilité: 95.0%
+Continuité: 90.0%
+
+=== QUALITÉ SIGNAL ===
+SNR Moyen: 43.1 dB-Hz
+HDOP Moyen: 1.75
+Satellites: 8.3
+
+=== QUALIFICATION GLOBALE ===
+Score: 96/100
+Niveau: EXCELLENT
+

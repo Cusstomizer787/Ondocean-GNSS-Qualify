@@ -1,0 +1,23 @@
+=== RAPPORT A-GPS - --qualification-report ===
+
+A-GPS détecté: True
+TTFF: 1.0 secondes
+Précision initiale: nan m
+Amélioration précision: 0.0%
+Qualité assistance: basic
+
+Indicateurs A-GPS:
+- fast_ttff
+
+Assistance réseau:
+- Type: cellular
+- Éphémérides: True
+- Temps: False
+
+Recommandations:
+- A-GPS détecté et actif - Performance optimale
+- Données d'assistance basiques - Amélioration possible
+- TTFF rapide confirmé - Réseau cellulaire optimal
+- Assistance réseau cellular active
+- Assistance cellulaire uniquement - Acceptable
+- Bénéfice A-GPS modéré - Optimisation possible

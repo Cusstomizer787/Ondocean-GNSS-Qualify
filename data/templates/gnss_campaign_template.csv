@@ -1,0 +1,1 @@
+datetime,latitude_deg,longitude_deg,altitude_m,accuracy_m,num_sats_used,num_sats_in_view,hdop,vdop,snr_avg,env_type,remarks

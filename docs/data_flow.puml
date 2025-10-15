@@ -1,0 +1,75 @@
+@startuml Data Flow - GNSS Analysis Pipeline
+!theme plain
+title Flux de Données - Pipeline d'Analyse GNSS
+
+actor "Utilisateur" as user
+participant "convert_gnss_logs.py" as converter
+participant "data_loader.py" as loader
+participant "ingest_and_analyze.py" as pipeline
+participant "Analysis Modules" as analysis
+participant "Output Generators" as output
+
+user -> converter : Fichiers GNSS bruts\n(.txt, .nmea, .25o)
+
+activate converter
+converter -> converter : parse_android_gnss_log()
+converter -> converter : parse_nmea_log()
+converter -> converter : parse_rinex_log()
+converter -> converter : determine_environment_type()
+converter --> user : CSV standardisé
+deactivate converter
+
+user -> pipeline : Lancement analyse
+
+activate pipeline
+pipeline -> loader : load_all_sites()
+activate loader
+loader -> loader : load_raw_data()
+loader -> loader : normalize_columns()
+loader -> loader : validate_data()
+loader -> loader : filter_quality_data()
+loader --> pipeline : Site data dict
+deactivate loader
+
+pipeline -> analysis : Pour chaque site
+activate analysis
+
+group "Analyses Parallèles"
+  analysis -> analysis : compute_site_statistics()
+  analysis -> analysis : detect_rapid_variations()
+  analysis -> analysis : detect_troposphere_bias()
+  analysis -> analysis : detect_diurnal_drift()
+  analysis -> analysis : analyze_periodic_oscillations()
+end
+
+analysis --> pipeline : Résultats analyses
+deactivate analysis
+
+pipeline -> output : Génération sorties
+activate output
+output -> output : create_comprehensive_map()
+output -> output : generate_figures()
+output -> output : export_statistics_csv()
+output -> output : generate_comparative_report()
+output --> pipeline : Fichiers générés
+deactivate output
+
+pipeline --> user : Rapport complet\n+ Cartes + Métriques
+deactivate pipeline
+
+note right of converter
+  Standardisation formats:
+  - Android GNSS Logger
+  - NMEA 0183
+  - RINEX v3
+end note
+
+note right of analysis
+  Analyses spécialisées:
+  - Multitrajets
+  - Troposphère
+  - Ionosphère
+  - Statistiques
+end note
+
+@enduml

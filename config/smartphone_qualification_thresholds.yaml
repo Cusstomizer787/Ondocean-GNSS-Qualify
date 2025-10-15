@@ -1,0 +1,117 @@
+# Configuration des seuils de qualification GNSS pour smartphones
+# Copyright (c) 2025 OnDocean GNSS Qualify Project
+
+# Seuils de précision positionnelle (mètres)
+precision_thresholds:
+  excellent: 1.0      # RMS Horizontal < 1.0m
+  good: 3.0           # RMS Horizontal < 3.0m  
+  acceptable: 5.0     # RMS Horizontal < 5.0m
+  # Au-delà = insuffisant
+
+# Seuils de performance temporelle
+temporal_thresholds:
+  ttff_excellent: 5.0     # TTFF < 5s
+  ttff_good: 15.0         # TTFF < 15s
+  ttff_acceptable: 30.0   # TTFF < 30s
+  
+  availability_excellent: 99.0    # Disponibilité > 99%
+  availability_good: 95.0         # Disponibilité > 95%
+  availability_acceptable: 90.0   # Disponibilité > 90%
+  
+  continuity_excellent: 98.0      # Continuité > 98%
+  continuity_good: 95.0           # Continuité > 95%
+  continuity_acceptable: 90.0     # Continuité > 90%
+
+# Seuils de qualité signal
+signal_thresholds:
+  snr_excellent: 40.0     # SNR > 40 dB-Hz
+  snr_good: 35.0          # SNR > 35 dB-Hz
+  snr_acceptable: 30.0    # SNR > 30 dB-Hz
+  
+  hdop_excellent: 2.0     # HDOP < 2.0
+  hdop_good: 5.0          # HDOP < 5.0
+  hdop_acceptable: 10.0   # HDOP < 10.0
+  
+  satellites_excellent: 8   # Satellites > 8
+  satellites_good: 6        # Satellites > 6
+  satellites_acceptable: 4  # Satellites > 4
+
+# Pondération pour score global (total = 1.0)
+score_weights:
+  precision: 0.4      # 40% - Précision positionnelle (critère principal)
+  temporal: 0.2       # 20% - Performance temporelle
+  signal: 0.2         # 20% - Qualité signal
+  availability: 0.2   # 20% - Disponibilité/continuité
+
+# Niveaux de qualification
+qualification_levels:
+  excellent:
+    score_min: 90
+    description: "Performance exceptionnelle pour smartphone"
+    color: "#00AA00"
+    
+  good:
+    score_min: 75
+    description: "Bonne performance, adapté navigation"
+    color: "#AAAA00"
+    
+  acceptable:
+    score_min: 60
+    description: "Performance acceptable, usage basique"
+    color: "#FF8800"
+    
+  insufficient:
+    score_min: 0
+    description: "Performance insuffisante, révision nécessaire"
+    color: "#FF0000"
+
+# Justifications techniques des seuils
+technical_justification:
+  precision:
+    rationale: "Basé sur GPS SPS Performance Standard et capacités smartphones modernes"
+    reference_accuracy: "GPS civil ~1-5m, smartphones modernes atteignent sub-métrique"
+    
+  temporal:
+    rationale: "TTFF moderne avec A-GPS, disponibilité pour navigation continue"
+    cold_start: "TTFF froid ~30s, chaud ~5s avec A-GPS"
+    
+  signal:
+    rationale: "SNR minimum pour décodage fiable, HDOP pour précision géométrique"
+    snr_minimum: "SNR >25 dB-Hz requis décodage, >35 dB-Hz pour qualité"
+    
+  availability:
+    rationale: "Continuité service pour applications critiques"
+    navigation_requirement: ">95% requis navigation automobile"
+
+# Chiffres significatifs par métrique
+significant_figures:
+  rms_horizontal: 3     # Précision GPS ~1-5m, résolution 1mm
+  rms_vertical: 3       # Idem horizontal
+  cep_values: 2         # Centimètres suffisants
+  ttff: 1               # Variation ±0.5s
+  percentages: 1        # Résolution 0.1%
+  snr: 1                # Variation ±1 dB-Hz
+  hdop: 2               # Seuils critiques à 0.1 près
+  satellites: 1         # Nombre moyen avec std
+  score: 0              # Score entier 0-100
+
+# Recommandations par niveau
+recommendations:
+  insufficient:
+    - "Vérifier activation A-GPS"
+    - "Tester en zone dégagée"
+    - "Augmenter durée d'acquisition"
+    - "Vérifier mise à jour firmware GNSS"
+    
+  acceptable:
+    - "Optimiser conditions d'acquisition"
+    - "Éviter environnements dégradés"
+    - "Considérer récepteur externe pour précision"
+    
+  good:
+    - "Performance adaptée navigation standard"
+    - "Surveiller dégradation en environnement difficile"
+    
+  excellent:
+    - "Performance optimale pour smartphone"
+    - "Adapté applications précision"

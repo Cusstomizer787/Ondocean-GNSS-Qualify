@@ -1,0 +1,61 @@
+=== RAPPORT DE QUALIFICATION GNSS SMARTPHONE ===
+
+Date génération: {generation_date}
+Date test: {test_date}
+Durée test: {duration_minutes} minutes
+Points analysés: {points_analyzed}
+
+=== PERFORMANCE POSITIONNELLE ===
+RMS Horizontal: {rms_horizontal:.3f} m
+RMS Vertical: {rms_vertical:.3f} m
+CEP 50%: {cep_50:.2f} m
+CEP 95%: {cep_95:.2f} m
+
+=== PERFORMANCE TEMPORELLE ===
+TTFF Moyen: {ttff_mean:.1f} s
+Disponibilité: {availability:.1f}%
+Continuité: {continuity:.1f}%
+
+=== QUALITÉ SIGNAL ===
+SNR Moyen: {snr_mean:.1f} dB-Hz
+HDOP Moyen: {hdop_mean:.2f}
+Satellites: {satellites_used:.1f} ± {satellites_std:.1f}
+
+=== CLASSIFICATION ENVIRONNEMENT ===
+Type détecté: {env_type}
+Confiance: {env_confidence:.1f}%
+
+=== QUALIFICATION GLOBALE ===
+Score: {score:.0f}/100
+Niveau: {level}
+
+=== DÉTAIL SCORES COMPOSANTS ===
+Précision: {precision_score:.0f}/100
+Temporel: {temporal_score:.0f}/100
+Signal: {signal_score:.0f}/100
+Disponibilité: {availability_score:.0f}/100
+
+=== VALIDATION DONNÉES ===
+Données valides: {data_valid}
+Nombre d'avertissements: {warnings_count}
+Recommandations: {recommendations_count}
+
+=== JUSTIFICATION CHIFFRES SIGNIFICATIFS ===
+• RMS (3 chiffres): Précision GPS civile ~1-5m, résolution 1mm permet évaluation fine
+• TTFF (1 décimale): Variation typique ±0.5s, résolution suffisante
+• SNR (1 décimale): Variation ±1 dB-Hz, discrimination adéquate
+• HDOP (2 décimales): Seuils critiques à 0.1 près (1.0, 2.0, 5.0)
+• Pourcentages (1 décimale): Résolution pratique 0.1% pour disponibilité
+
+=== SEUILS DE QUALIFICATION ===
+EXCELLENT: RMS<1.0m, TTFF<5s, SNR>40dB-Hz, Disponibilité>99%
+BON: RMS<3.0m, TTFF<15s, SNR>35dB-Hz, Disponibilité>95%
+ACCEPTABLE: RMS<5.0m, TTFF<30s, SNR>30dB-Hz, Disponibilité>90%
+INSUFFISANT: Au-delà des seuils acceptables
+
+=== RECOMMANDATIONS ===
+{recommendations}
+
+---
+Rapport généré par OnDocean GNSS Qualify v1.0
+Copyright (c) 2025 OnDocean GNSS Qualify Project

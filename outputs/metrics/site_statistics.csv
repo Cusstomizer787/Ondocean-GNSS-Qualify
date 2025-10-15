@@ -1,0 +1,4 @@
+site_name,total_measurements,valid_measurements,duration_hours,rms_horizontal_m,rms_vertical_m,dispersion_95_area_m2,data_quality_score,accuracy_mean_m,accuracy_std_m,accuracy_median_m,hdop_mean,hdop_std,hdop_median,snr_mean,snr_std,snr_median,sats_used_mean,sats_used_min,sats_used_max
+REF_OPEN,20,2,0.005,0.359,0.220,0.183,63.384,3.230,0.239,3.200,1.755,0.216,1.750,43.120,1.732,43.000,8.300,8,9
+PORT_METAL,20,6,0.005,1.014,0.699,0.252,44.339,11.765,3.439,11.000,4.000,0.861,3.850,32.700,2.954,33.350,5.500,4,7
+URBAN_CANYON,18,4,0.005,0.803,0.518,,35.724,18.394,3.253,17.600,6.717,1.204,6.450,26.922,2.199,26.900,3.889,3,5

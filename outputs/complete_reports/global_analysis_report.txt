@@ -1,0 +1,17 @@
+=== RAPPORT GLOBAL ANALYSE GNSS + A-GPS ===
+
+Nombre de sites analysés: 1
+Date d'analyse: 2025-10-15 16:22:52
+
+Sites avec A-GPS: 1/1
+
+=== TABLEAU COMPARATIF ===
+Site		Points	RMS(m)	A-GPS	TTFF(s)	Qualité
+------------------------------------------------------------
+--qualificat	98	0.086	True	1.0	basic
+
+=== RECOMMANDATIONS GLOBALES ===
+✅ A-GPS actif sur tous les sites - Configuration optimale
+
+Meilleur site (précision): --qualification-report
+RMS: 0.086 m

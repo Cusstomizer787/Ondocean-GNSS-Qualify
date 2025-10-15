@@ -1,0 +1,77 @@
+# Configuration du classificateur hybride GNSS
+# Copyright (c) 2025 OnDocean GNSS Qualify Project
+
+# Seuils de confiance pour les différentes phases
+confidence_thresholds:
+  expert_rules: 0.8      # Seuil pour accepter directement les règles expertes
+  ml_classifier: 0.7     # Seuil pour faire confiance au ML
+  geo_validation: 0.7    # Seuil pour considérer la validation géo comme cohérente
+
+# Poids pour la fusion pondérée
+fusion_weights:
+  expert_rules: 0.4      # Poids des règles expertes
+  ml_classifier: 0.4     # Poids du classificateur ML
+  geo_context: 0.2       # Poids du contexte géographique
+
+# Configuration des composants
+components:
+  expert_rules:
+    enabled: true
+    config_source: "expert_rules"  # Section dans environment_signatures.yaml
+    
+  ml_classifier:
+    enabled: true
+    model_type: "ensemble"         # "random_forest", "gradient_boosting", "svm", "ensemble"
+    fallback_mode: true           # Utilise fallback si sklearn non disponible
+    
+  geographic_context:
+    enabled: true
+    offline_mode: true            # Mode hors ligne (pas d'API externes)
+    cache_enabled: true           # Cache des requêtes géographiques
+    search_radius: 500            # Rayon de recherche en mètres
+    
+  geo_validation:
+    enabled: true
+    strict_mode: false            # Mode strict (pénalités plus sévères)
+
+# Règles de décision
+decision_rules:
+  # Si règles expertes très confiantes
+  expert_direct_threshold: 0.85
+  
+  # Si ML + géo cohérents
+  ml_geo_threshold: 0.75
+  
+  # Sinon fusion pondérée
+  fusion_min_confidence: 0.4
+
+# Gestion des cas d'erreur
+error_handling:
+  component_failure_fallback: true    # Fallback si composant échoue
+  min_data_points: 10                # Minimum de points GNSS requis
+  max_processing_time_seconds: 30    # Timeout maximum
+
+# Logging et debug
+logging:
+  enabled: true
+  level: "INFO"                      # DEBUG, INFO, WARNING, ERROR
+  log_components: true               # Log chaque composant
+  log_fusion_details: true          # Log détails de fusion
+
+# Métriques de performance
+performance:
+  track_timing: true                 # Mesure temps d'exécution
+  track_confidence_distribution: true # Distribution des confiances
+  track_method_usage: true          # Utilisation des méthodes
+
+# Validation croisée
+cross_validation:
+  enabled: false                     # Validation croisée automatique
+  test_split: 0.2                   # Proportion test
+  cv_folds: 5                       # Nombre de folds
+
+# Amélioration continue
+continuous_improvement:
+  feedback_learning: false           # Apprentissage par feedback
+  model_retraining: false           # Réentraînement automatique
+  performance_monitoring: true      # Monitoring performance

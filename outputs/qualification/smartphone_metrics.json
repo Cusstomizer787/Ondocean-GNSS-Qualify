@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "generation_date": "2025-10-15T23:12:54.313384",
+    "test_date": "",
+    "duration_minutes": 0.3,
+    "points_analyzed": "20"
+  },
+  "positioning_performance": {
+    "rms_horizontal_m": 0.359,
+    "rms_vertical_m": 0.22,
+    "cep_50_m": 0.0,
+    "cep_95_m": 0.0
+  },
+  "temporal_performance": {
+    "ttff_mean_s": 2.0,
+    "availability_percent": 95.0,
+    "continuity_percent": 90.0
+  },
+  "signal_quality": {
+    "snr_mean_dbhz": 43.12,
+    "hdop_mean": 1.755,
+    "satellites_used": 8.3
+  },
+  "qualification": {
+    "score": 96.0,
+    "level": "EXCELLENT",
+    "component_scores": {
+      "precision": 100.0,
+      "temporal": 100.0,
+      "signal": 100.0,
+      "availability": 80.0
+    }
+  },
+  "data_validation": {}
+}

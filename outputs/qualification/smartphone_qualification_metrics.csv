@@ -1,0 +1,13 @@
+metric,value,unit,category
+rms_horizontal,0.359,m,precision
+rms_vertical,0.22,m,precision
+cep_50,0,m,precision
+cep_95,0,m,precision
+ttff_mean,2.0,s,temporal
+availability,95.0,%,temporal
+continuity,90.0,%,temporal
+snr_mean,43.12,dB-Hz,signal
+hdop_mean,1.755,,signal
+satellites_used,8.3,,signal
+score,96.0,/100,qualification
+level,EXCELLENT,,qualification

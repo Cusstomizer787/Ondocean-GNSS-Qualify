@@ -1,0 +1,60 @@
+{
+  "best_site": "REF_OPEN",
+  "worst_site": "URBAN_CANYON",
+  "site_rankings": [
+    {
+      "site": "REF_OPEN",
+      "score": 63.38406055386231
+    },
+    {
+      "site": "PORT_METAL",
+      "score": 44.33896710468946
+    },
+    {
+      "site": "URBAN_CANYON",
+      "score": 35.72356650586427
+    }
+  ],
+  "metric_comparisons": {
+    "rms_horizontal_m": {
+      "best_site": "REF_OPEN",
+      "worst_site": "PORT_METAL",
+      "values": {
+        "REF_OPEN": 0.35863638973551387,
+        "PORT_METAL": 1.0138497809886002,
+        "URBAN_CANYON": 0.8034019322530525
+      },
+      "range": 0.6552133912530864,
+      "mean": 0.7252960343257221,
+      "std": 0.27313189181250686
+    },
+    "rms_vertical_m": {
+      "best_site": "REF_OPEN",
+      "worst_site": "PORT_METAL",
+      "values": {
+        "REF_OPEN": 0.2199999999999994,
+        "PORT_METAL": 0.6989098654333046,
+        "URBAN_CANYON": 0.5184259176572535
+      },
+      "range": 0.47890986543330516,
+      "mean": 0.4791119276968525,
+      "std": 0.1974805596462455
+    },
+    "data_quality_score": {
+      "best_site": "REF_OPEN",
+      "worst_site": "URBAN_CANYON",
+      "values": {
+        "REF_OPEN": 63.38406055386231,
+        "PORT_METAL": 44.33896710468946,
+        "URBAN_CANYON": 35.72356650586427
+      },
+      "range": 27.660494047998043,
+      "mean": 47.81553138813868,
+      "std": 11.556833682791318
+    }
+  },
+  "recommendations": [
+    "Best horizontal accuracy: REF_OPEN",
+    "Avoid PORT_METAL for high-precision requirements"
+  ]
+}
